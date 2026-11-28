@@ -1,0 +1,54 @@
+[workspace]
+resolver = "3"
+members = [
+    "core",
+    "signal",
+    "ofdm",
+    "channel",
+    "mimo",
+    "fec",
+    "nr",
+    "sys",
+    "rt",
+    "bench",
+    "gpu",
+]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+license = "Apache-2.0"
+
+[workspace.dependencies]
+fionna-core = { path = "core" }
+fionna-signal = { path = "signal" }
+fionna-ofdm = { path = "ofdm" }
+fionna-channel = { path = "channel" }
+fionna-mimo = { path = "mimo" }
+fionna-fec = { path = "fec" }
+fionna-nr = { path = "nr" }
+fionna-sys = { path = "sys" }
+fionna-rt = { path = "rt" }
+
+# Common deps
+ndarray = { version = "0.16", features = ["approx", "rayon"] }
+rand = "0.9"
+rand_distr = "0.5"
+bytemuck = { version = "1.21", features = ["derive"] }
+rustfft = "6"
+nalgebra = { version = "0.35", features = ["matrixmultiply"] }
+proptest = "1"
+bvh = { version = "0.13", features = ["simd"] }
+
+num-complex = { version = "0.4", features = ["std"] }
+
+[profile.dev]
+opt-level = 1
+debug = true
+
+[profile.release]
+lto = "fat"
+codegen-units = 1
+opt-level = 3
+strip = true
+panic = "abort"

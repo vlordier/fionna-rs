@@ -1,0 +1,31 @@
+[package]
+name = "fionna-rt"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Fionna Ray Tracing — GPU-accelerated radio propagation simulation"
+
+[dependencies]
+fionna-core = { path = "../core" }
+ndarray.workspace = true
+bytemuck.workspace = true
+rand.workspace = true
+rand_distr.workspace = true
+nalgebra = "0.35"
+bvh = { version = "0.13", features = ["simd"] }
+num-complex = "0.4"
+
+# GPU compute via wgpu (Metal on Apple Silicon, Vulkan, DX12, WebGPU)
+wgpu = { version = "24", optional = true }
+
+# Serialization for scene files
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+
+[features]
+default = []
+gpu = ["dep:wgpu"]
+bench = []
+
+[dev-dependencies]
+proptest.workspace = true

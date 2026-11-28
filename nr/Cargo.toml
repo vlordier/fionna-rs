@@ -1,0 +1,18 @@
+[package]
+name = "fionna-nr"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Fionna nr module"
+
+[dependencies]
+fionna-core = { path = "../core" }
+ndarray.workspace = true
+bytemuck.workspace = true
+rand.workspace = true
+rand_distr.workspace = true
+rustfft.workspace = true
+nalgebra.workspace = true
+fionna-signal.workspace = true
+fionna-ofdm.workspace = true
+fionna-fec = { path = "../fec" }

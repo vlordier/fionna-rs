@@ -1,0 +1,17 @@
+[package]
+name = "fionna-gpu"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Fionna GPU compute backend — cross-platform (wgpu/naga)"
+
+[dependencies]
+fionna-core = { path = "../core" }
+bytemuck = { workspace = true, features = ["derive"] }
+wgpu = "=23.0.1"
+thiserror = "2"
+num-traits = "0.2"
+
+[dev-dependencies]
+rand = { workspace = true }
+futures = "0.3"

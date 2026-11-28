@@ -1,0 +1,7 @@
+{
+  "database": "dolt",
+  "backend": "dolt",
+  "dolt_mode": "embedded",
+  "dolt_database": "fionna",
+  "project_id": "8cd76c53-ce6e-4d4d-93be-c8b4e4043385"
+}

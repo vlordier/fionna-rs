@@ -1,0 +1,16 @@
+[package]
+name = "fionna-core"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Fionna core types: Complex, ResourceGrid, pilot patterns, invariants"
+
+[dependencies]
+ndarray = { version = "0.16", features = ["approx"] }
+bytemuck = { version = "1.21", features = ["derive"] }
+rand = "0.9"
+rand_distr = "0.5"
+num-traits = "0.2"
+
+[dev-dependencies]
+proptest = "1.6"

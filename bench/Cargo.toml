@@ -1,0 +1,37 @@
+[package]
+name = "fionna-bench"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Benchmarking and verification utilities for fionna-rust"
+
+[dependencies]
+fionna-core = { path = "../core" }
+fionna-gpu = { path = "../gpu" }
+ndarray.workspace = true
+rand.workspace = true
+rand_distr.workspace = true
+bvh = { workspace = true, optional = true }
+proptest.workspace = true
+wgpu = "=23.0.1"
+tokio = { version = "1", features = ["rt-multi-thread", "macros"] }
+
+[dev-dependencies]
+bvh.workspace = true
+serde_json = "1"
+fionna-nr = { path = "../nr" }
+fionna-ofdm = { path = "../ofdm" }
+fionna-signal = { path = "../signal" }
+fionna-channel = { path = "../channel" }
+fionna-fec = { path = "../fec" }
+fionna-mimo = { path = "../mimo" }
+fionna-core = { path = "../core" }
+ndarray.workspace = true
+nalgebra.workspace = true
+num-complex = "0.4"
+fionna-rt = { path = "../rt" }
+fionna-sys = { path = "../sys" }
+
+[[bin]]
+name = "gpu-bench"
+path = "src/main.rs"

@@ -1,0 +1,22 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+      - name: Build
+        run: cargo build --workspace
+      - name: Test (lib + side-by-side harness)
+        run: cargo test --workspace --lib
+      - name: Side-by-side Sionna harness
+        run: cargo test -p fionna-bench --test side_by_side
+      - name: GPU smoke (graceful no-device skip)
+        run: cargo test -p fionna-gpu --test smoke

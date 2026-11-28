@@ -1,0 +1,15 @@
+[package]
+name = "fionna-signal"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Fionna signal processing module — FFT, filters, windows, resampling"
+
+[dependencies]
+fionna-core = { path = "../core" }
+ndarray = { workspace = true, features = ["rayon"] }
+bytemuck.workspace = true
+rand.workspace = true
+rustfft.workspace = true
+nalgebra.workspace = true
+rand_distr.workspace = true

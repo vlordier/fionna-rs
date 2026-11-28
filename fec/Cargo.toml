@@ -1,0 +1,13 @@
+[package]
+name = "fionna-fec"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Fionna FEC — Forward Error Correction for 5G NR"
+
+[dependencies]
+rand.workspace = true
+num-complex.workspace = true
+
+[dev-dependencies]
+ndarray.workspace = true
